@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+<title id="title">NOESIS — Read. Understand. Remember.</title>
+<desc id="desc">Original dark indigo academic identity, lilac and silver geometric open folio with a floating prism in an orbital study grid.</desc>
+<defs><linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#141726"/><stop offset="1" stop-color="#1b1730"/></linearGradient><radialGradient id="light"><stop stop-color="#8d6fd7" stop-opacity=".33"/><stop offset="1" stop-color="#17182a" stop-opacity="0"/></radialGradient><linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4edff"/><stop offset=".55" stop-color="#ac99eb"/><stop offset="1" stop-color="#737dad"/></linearGradient><linearGradient id="page" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#473a70"/><stop offset="1" stop-color="#242640"/></linearGradient><pattern id="grid" width="33" height="33" patternUnits="userSpaceOnUse"><path d="M33 0H0V33" stroke="#e7deff" stroke-opacity=".046" fill="none"/></pattern></defs>
+<rect x="1" y="1" width="1198" height="438" rx="25" fill="url(#background)" stroke="#504765" stroke-width="2"/>
+<rect x="12" y="12" width="1176" height="416" rx="14" fill="url(#grid)"/>
+<ellipse cx="926" cy="224" rx="282" ry="256" fill="url(#light)"/>
+<g stroke="#9a88cd" fill="none" stroke-opacity=".5"><path d="M32 76V32h44M1124 32h44v44M32 364v44h44M1124 408h44v-44"/><path d="M640 28v384" stroke-dasharray="2 8" stroke-opacity=".35"/></g>
+<g fill="#f1edf9">
+<text x="60" y="74" font-family="Consolas,monospace" font-size="13" letter-spacing="3" fill="#c5b5e7">ΝΟΗΣΙΣ / THE ART OF UNDERSTANDING</text>
+<text x="54" y="190" font-family="Georgia,serif" font-size="104" letter-spacing="-4">NOESIS<tspan fill="#c4b2fd">.</tspan></text>
+<text x="60" y="248" font-family="Georgia,serif" font-style="italic" font-size="29" fill="#d6c6fb">From reading to understanding.</text>
+<text x="60" y="301" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#bebdd5">A local-first, source-grounded study workbench.</text>
+<g font-family="Consolas,monospace" font-size="12" letter-spacing="1.5" fill="#d7c8fa"><rect x="60" y="346" width="103" height="35" rx="6" fill="#2b2844" stroke="#6f629a"/><text x="76" y="368">READ</text><rect x="175" y="346" width="155" height="35" rx="6" fill="#2b2844" stroke="#6f629a"/><text x="191" y="368">UNDERSTAND</text><rect x="342" y="346" width="131" height="35" rx="6" fill="#2b2844" stroke="#6f629a"/><text x="358" y="368">REMEMBER</text></g>
+</g>
+<g transform="translate(927 214)">
+<circle r="177" fill="none" stroke="#9484c4" stroke-opacity=".42"/><circle r="157" fill="none" stroke="#c6b5f0" stroke-width="1.5" stroke-dasharray="1 8" opacity=".62"/><circle r="134" fill="none" stroke="#8c7dbd" stroke-opacity=".52"/><path d="M0-161 139-81v162L0 161-139 81V-81Z" stroke="#a593d9" stroke-opacity=".36" fill="none"/>
+<path d="M0-151 72-105 0-59-72-105Z" fill="#332c52" stroke="url(#foil)" stroke-width="2.3"/><path d="M0-151v92M72-105H-72M0-151l0 46-72 0M0-105l72 0M0-105v46" stroke="#c9b6fa" stroke-opacity=".58" fill="none"/><circle cy="-105" r="7" fill="#f1deff"/>
+<path d="M-144-39c68-5 110 13 144 39C34-26 76-44 144-39V72C72 74 36 94 0 127-36 94-72 74-144 72Z" fill="url(#page)" stroke="url(#foil)" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M0 0v127" stroke="#ebe1ff" stroke-width="2.5"/><g stroke="#a38fdb" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M-122-12C-79-9-46 6-17 24m-105-9c43 3 76 18 105 36m-105-9c43 3 76 18 105 36M122-12C79-9 46 6 17 24m105-9C79 18 46 33 17 51m105-9C79 45 46 60 17 78"/></g>
+<path d="M-144 83c67 0 107 23 144 44 37-21 77-44 144-44" stroke="#8983b7" stroke-width="1.5" fill="none"/>
+<g fill="#d5c6fa"><circle cx="0" cy="-177" r="3"/><circle cx="177" cy="0" r="3"/><circle cx="-177" cy="0" r="3"/><circle cy="177" r="3"/><circle cx="-111" cy="-111" r="3"/><circle cx="111" cy="-111" r="3"/></g>
+</g>
+<g font-family="Consolas,monospace" font-size="11" fill="#a8a0c7" letter-spacing="1.3"><text x="670" y="58">NOESIS / INTELLECTUAL CLARITY</text><text x="1162" y="404" text-anchor="end">READ / REFLECT / RECALL</text></g>
+</svg>

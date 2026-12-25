@@ -1,0 +1,18 @@
+{
+  "name": "noesis-study",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first, source-cited PDF study workspace",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "pdfjs-dist": "6.5.438"
+  }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>NOESIS — Read. Understand. Remember.</title>
+<meta name="description" content="NOESIS is a local-first study workspace for reading, understanding and reviewing documents.">
+<link rel="icon" type="image/svg+xml" href="./assets/noesis-symbol.svg"><link rel="stylesheet" href="./styles.css"><script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#workspace">Skip to study workspace</a>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="#workspace" aria-label="NOESIS study workspace"><img src="./assets/noesis-symbol.svg" alt="" width="45" height="45"><span><strong>NOESIS<span>.</span></strong><small>THE STUDY WORKBENCH</small></span></a>
+<nav class="nav" aria-label="Workspace sections"><a href="#library">Library</a><a href="#study-actions">Learn</a><a href="#review">Review</a></nav>
+<div class="local-badge"><i aria-hidden="true"></i> LOCAL-FIRST</div>
+</div></header>
+<main id="workspace" class="workspace">
+<section class="intro" aria-labelledby="title">
+<div class="intro-copy"><p class="eyebrow"><span>ΝΟΗΣΙΣ</span> / THE ART OF UNDERSTANDING</p><h1 id="title">From reading<br>to <em>understanding.</em></h1><p>Bring your own study material. Work through source passages, build explanations and turn your understanding into practice.</p></div>
+<div class="intro-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><img src="./assets/noesis-symbol.svg" alt="" width="124" height="124"><span>NOESIS <small>READ / UNDERSTAND / REMEMBER</small></span></div>
+</section>
+<div class="workspace-grid">
+<aside id="library" class="library panel" aria-labelledby="library-title">
+<header class="panel-heading"><span class="chapter-number">01</span><div><p class="kicker">YOUR MATERIALS</p><h2 id="library-title">Library</h2></div></header>
+<div class="library-content">
+<label class="upload-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M12 17v-6m-3 3 3-3 3 3"/></svg><strong>Import a document</strong><small>PDF, plain text or Markdown</small><span class="button primary">Choose file <span aria-hidden="true">↑</span></span><input id="file-input" type="file" multiple accept=".pdf,.txt,.md,.markdown,application/pdf,text/plain,text/markdown" aria-label="Upload PDF, text or Markdown"></label>
+<div class="library-actions"><button id="demo-btn" class="button secondary" type="button">Load demo</button><button id="clear-library" class="button quiet" type="button">Clear library</button></div><a class="demo-download" href="./fixtures/noesis-demo.pdf" download>Download the original demo PDF</a>
+<p id="import-status" class="status" role="status" aria-live="polite">Choose your study material to get started.</p><ul id="error-list" class="errors" aria-live="polite" aria-label="Import errors"></ul>
+<div class="subheading"><h3>Documents</h3><span id="library-status" aria-live="polite">Session library</span></div>
+<div id="library-list" class="library-list"><p class="empty-state">Your documents will appear here.</p></div>
+<div class="section-divider"></div>
+<div class="subheading"><h3>Find a passage</h3></div>
+<label for="passage-search" class="sr-only">Search document passages</label><div class="search-field"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.5 12.5 4 4"/></svg><input id="passage-search" type="search" placeholder="Search your material" autocomplete="off"></div>
+<div id="search-results" class="search-results" aria-live="polite"><p class="empty-state">Search terms will locate matching passages.</p></div>
+<p class="library-note"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 6 3v5c0 3.5-2.4 6.2-6 8-3.6-1.8-6-4.5-6-8V5l6-3Z"/><path d="m7.5 10 1.7 1.7 3.4-3.4"/></svg> Session-only library. No account or cloud upload.</p>
+</div></aside>
+<section id="learning" class="main-stack" aria-label="Reading and learning">
+<article class="panel reader">
+<header class="panel-heading"><span class="chapter-number">02</span><div class="heading-text"><p class="kicker">DOCUMENT READER</p><h2 id="doc-title">No document selected</h2></div><span class="panel-chip">SOURCE</span></header>
+<p class="source-note">PDF page numbers refer to the original document. Text and Markdown use extracted sections; original pagination may not exist.</p><div class="page-nav"><button id="page-prev" class="icon-button" type="button" aria-label="Previous page" disabled>←</button><span id="page-label" aria-live="polite">Page —</span><button id="page-next" class="icon-button" type="button" aria-label="Next page" disabled>→</button></div>
+<div id="source-text" class="source-text" tabindex="0" aria-label="Extracted source text"><p>Select or import a document to see its source text.</p></div>
+<div class="passages"><div class="subheading"><h3>Choose a passage</h3><span>Study a specific excerpt</span></div><a class="study-jump" href="#study-actions">Go to study actions &darr;</a><div id="passage-list" class="passage-list"><p class="empty-state">No source passages yet.</p></div></div>
+</article>
+<article id="study-actions" class="panel learning-card">
+<header class="panel-heading"><span class="chapter-number">03</span><div class="heading-text"><p class="kicker">DEEP UNDERSTANDING</p><h2 id="concept-title">Study a concept</h2></div><label class="level-control" for="level-select">Level <select id="level-select"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="exam">Exam</option></select></label></header>
+<div class="learning-inner">
+<div class="action-grid" aria-label="Study actions">
+<button id="simplify-btn" type="button" class="action-card"><span class="action-icon">01</span><strong>Simplify</strong><small>Make the passage clearer.</small><span class="arrow" aria-hidden="true">↗</span></button>
+<button id="example-btn" type="button" class="action-card"><span class="action-icon">02</span><strong>Give an example</strong><small>Connect ideas to a concrete case.</small><span class="arrow" aria-hidden="true">↗</span></button>
+<button id="test-btn" type="button" class="action-card"><span class="action-icon">03</span><strong>Test me</strong><small>Practice a source-based question.</small><span class="arrow" aria-hidden="true">↗</span></button>
+</div>
+<div class="output-head"><span class="kicker">LEARNING AID</span><span class="output-label">SOURCE-GROUNDED WORKFLOW</span></div>
+<div id="learning-output" class="learning-output" aria-live="polite"><div class="output-empty"><img src="./assets/noesis-symbol.svg" alt="" width="42" height="42"><strong>Choose a passage, then an action.</strong><p>Use the original text to verify every learning aid.</p></div></div>
+<div class="citation-bar"><div><span class="kicker">SOURCE REFERENCE</span><p id="citation">No citation available yet.</p></div><button id="jump-source" class="button secondary" type="button" disabled>View source ↑</button></div>
+</div>
+</article>
+<article id="quiz-panel" class="panel practice-panel" hidden>
+<header class="panel-heading"><span class="chapter-number">04</span><div><p class="kicker">ACTIVE RECALL</p><h2>Practice question</h2></div></header>
+<div class="practice-body"><p id="quiz-question" class="practice-question"></p><label for="quiz-answer">Your answer</label><textarea id="quiz-answer" rows="4" placeholder="Type the missing word from the source"></textarea><div class="practice-actions"><button id="quiz-submit" type="button" class="button primary">Check answer</button><button id="quiz-reveal" type="button" class="button secondary">Reveal answer</button></div><div id="quiz-feedback" class="feedback" role="status" aria-live="polite"></div></div>
+</article>
+</section>
+<aside id="review" class="review-stack" aria-label="Study planning and review">
+<article class="panel progress-card"><header class="panel-heading"><span class="chapter-number">04</span><div><p class="kicker">ACTIVE STUDY</p><h2>Review progress</h2></div></header><div class="progress-content"><div class="progress-graphic" aria-hidden="true"><img src="./assets/noesis-symbol.svg" alt="" width="62" height="62"><span>SESSION</span></div><p id="progress-label" aria-live="polite">Start reviewing a passage to build progress.</p><button id="review-next" class="button secondary full due-button" type="button" disabled>Review next due →</button><button id="flashcard-btn" class="button primary full" type="button">Create a flashcard <span aria-hidden="true">+</span></button></div>
+<div id="flashcard-panel" class="flashcard-panel" hidden><span class="kicker">FLASHCARD / RECALL</span><p id="flashcard-question" class="flashcard-question"></p><div id="flashcard-answer" class="flashcard-answer" hidden></div><button id="flashcard-flip" type="button" class="button secondary full">Flip card ↻</button><div class="grade-row" role="group" aria-label="Grade flashcard recall"><button id="review-again" type="button" class="button grade-again">Again</button><button id="review-good" type="button" class="button grade-good">Good</button><button id="review-easy" type="button" class="button grade-easy">Easy</button></div></div></article>
+<article class="panel plan-card"><header class="panel-heading"><span class="chapter-number">05</span><div><p class="kicker">MAKE TIME FOR LEARNING</p><h2>Study planner</h2></div></header>
+<form id="planner-form" class="planner-form" aria-label="Build a study plan"><div class="field"><label for="exam-date">Exam date</label><input id="exam-date" type="date" required></div><div class="field"><label for="minutes-per-day">Minutes per day</label><input id="minutes-per-day" type="number" min="10" max="600" step="5" value="45" required></div><button class="button secondary full" type="submit">Build plan <span aria-hidden="true">→</span></button></form>
+<div id="plan-output" class="plan-output" aria-live="polite"><p class="empty-state">Set a date and available study time to make a plan.</p></div>
+</article>
+<article class="panel provider-card"><header class="panel-heading"><div><p class="kicker">LEARNING ENGINE</p><h2>Local by default</h2></div><span class="panel-chip">OPT-IN</span></header><div class="provider-content"><p id="provider-status" role="status" aria-live="polite">Deterministic local study tools are active.</p><label class="toggle-row"><input id="provider-toggle" type="checkbox" disabled><span>Use optional local Ollama</span></label><label class="consent-row"><input id="provider-consent" type="checkbox"><span>I consent to sending only the selected excerpt to my local model for this request.</span></label><p id="provider-mode-hint">Optional mode uses your local Ollama model only. Confirm the selected excerpt for each request. Review each response against the source.</p></div></article>
+</aside>
+</div>
+<section class="scope-note" aria-label="Privacy and limitations"><img src="./assets/noesis-symbol.svg" alt="" width="38" height="38"><div><strong>Understanding, not outsourcing.</strong><p>NOESIS is a study aid, not an authoritative tutor. Local outputs are deterministic reading and recall tools. Optional model answers may be inaccurate. Your source excerpt remains the reference; only enable the optional local provider if you understand what is shared.</p></div></section>
+</main>
+<footer><span><strong>NOESIS<span>.</span></strong> / THE ART OF UNDERSTANDING</span><span>READ · UNDERSTAND · REMEMBER</span></footer>
+</body></html>

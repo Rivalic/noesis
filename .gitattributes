@@ -1,0 +1,10 @@
+* text=auto
+*.mjs text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.svg text eol=lf
+*.pdf binary
+*.jpg binary
+LICENSES/** -text -whitespace
