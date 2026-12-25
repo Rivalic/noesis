@@ -78,7 +78,7 @@ node scripts/generate-demo-pdf.mjs
 - Text-based PDF files up to **16 MiB**, up to **100 pages**.
 - UTF-8 `.txt`, `.md` and `.markdown` up to **1.4 MB**. Form feeds indicate explicit sections; without page delimiters the text is a single source section.
 - Up to **350,000 extracted text characters per document**, five simultaneous session documents, and 650,000 total text characters in the session library.
-- Original PDF page numbers are preserved. Text documents use source sections rather than claiming original pagination.
+- Original PDF page numbers are preserved. Text documents use source sections rather than claiming original pagination. Search snippets and reading aids preserve complete Unicode characters and grapheme clusters in modern browsers, including joined emoji and combining marks. Case-folded search matches are mapped back to the original source text; a pathological single grapheme larger than the passage limit is rejected.
 - Password-protected, malformed, oversized and image-only/scanned PDFs are rejected or reported with a clear explanation. OCR, document editing, rich PDF rendering, Word and PowerPoint import are not included.
 
 Original PDF bytes are passed only to the browser's local PDF.js worker for text extraction, not to the application server. Only extracted source text remains in session memory, and no document filename or full document is included in an optional model request.
@@ -138,7 +138,7 @@ User-selected PDF or original demo
 npm test
 ```
 
-The 46-test automated suite covers source indexing, exact page citations, bounded search, examples and extractive reading levels, cloze answer validation, flashcards, plans, review schedules, malformed/oversized document input, strict loopback server routes and mocked provider consent/limits/errors.
+The 50-test automated suite covers source indexing, exact page citations, bounded search, grapheme-safe source excerpts and case-fold offset mapping, examples and extractive reading levels, cloze answer validation, flashcards, plans, review schedules, malformed/oversized document input, strict loopback server routes and mocked provider consent/limits/errors.
 
 Actual isolated Chromium entry-point testing additionally verified the real PDF.js worker with a four-page PDF, exact page navigation and citation, search, example and quiz actions, flashcard grading, saved-in-session plan, malformed and oversized file rejection, literal markup rendering, session clearing/reload without local storage, and browser widths of 360, 768 and 1440 pixels. The optional provider UI was tested against an injected local mock; no real model was installed, invoked or downloaded.
 
