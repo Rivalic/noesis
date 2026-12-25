@@ -11,6 +11,26 @@ export const MAX_PASSAGES = 1800;
 const DAY_MS = 86_400_000;
 const STOPWORDS = new Set('about above after again against also always among another because before being below between both could does during each either even every first from further have having here however into itself just like made many might more most much must near neither never next only other over same should since some still such than that their them then there these they thing those through thus under until upon very what when where which while will with would your'.split(' '));
 const safeId = /^[A-Za-z0-9_-]{1,80}$/;
+// Modern browsers and the supported Node runtime expose grapheme segmentation.
+// Keep a code-point-safe fallback for older browser engines.
+const graphemes = typeof Intl.Segmenter === 'function'
+  ? new Intl.Segmenter('en', { granularity: 'grapheme' })
+  : null;
+
+function boundaryBefore(text, index, segments = graphemes?.segment(text)) {
+  if (index <= 0) return 0;
+  if (index >= text.length) return text.length;
+  if (segments) return segments.containing(index)?.index ?? index;
+  return /[\uDC00-\uDFFF]/.test(text.charAt(index)) &&
+    /[\uD800-\uDBFF]/.test(text.charAt(index - 1)) ? index - 1 : index;
+}
+
+function boundaryAfter(text, index, segments) {
+  if (index >= text.length) return text.length;
+  const segment = segments?.containing(index);
+  if (segment) return segment.index + segment.segment.length;
+  return index + (text.codePointAt(index) > 0xFFFF ? 2 : 1);
+}
 const normalizeText = (text) => text
   .replace(/\r\n?/g, '\n')
   .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]/g, ' ')
@@ -35,6 +55,7 @@ function sentences(text) {
 function splitLong(text) {
   if (text.length <= MAX_PASSAGE_CHARS) return [text];
   const out = [];
+  const segments = graphemes?.segment(text);
   let offset = 0;
   while (offset < text.length) {
     const endLimit = Math.min(text.length, offset + TARGET_PASSAGE_CHARS);
@@ -42,8 +63,15 @@ function splitLong(text) {
     if (endLimit < text.length) {
       const boundary = text.lastIndexOf(' ', endLimit);
       if (boundary >= offset + Math.floor(TARGET_PASSAGE_CHARS / 2)) end = boundary;
-      // Do not cut a UTF-16 surrogate pair at a hard boundary.
-      if (end > offset && /[\uD800-\uDBFF]/.test(text.charAt(end - 1))) end -= 1;
+      // Preserve grapheme clusters (emoji, combining marks, joined characters)
+      // at hard passage boundaries, not just paired UTF-16 surrogates.
+      end = boundaryBefore(text, end, segments);
+      if (end <= offset) {
+        end = boundaryAfter(text, offset, segments);
+        if (end - offset > MAX_PASSAGE_CHARS) {
+          throw new RangeError('A single text element exceeds the passage size limit.');
+        }
+      }
     }
     const part = text.slice(offset, end).trim();
     if (part) out.push(part);
@@ -132,13 +160,28 @@ function countOccurrences(text, token) {
   }
   return count;
 }
+// Unicode lowercase can expand a character, e.g. U+0130 -> i + combining dot.
+// Map a match in folded text back to the original source's UTF-16 coordinates.
+function sourceOffset(text, foldedOffset) {
+  let sourceIndex = 0;
+  let foldedIndex = 0;
+  for (const point of text) {
+    const next = foldedIndex + fold(point).length;
+    if (foldedOffset < next) return sourceIndex;
+    sourceIndex += point.length;
+    foldedIndex = next;
+  }
+  return text.length;
+}
+
 function snippet(text, tokens) {
   if (text.length <= 190) return text;
   const lower = fold(text);
   const starts = tokens.map((token) => lower.indexOf(token)).filter((n) => n >= 0);
-  const first = starts.length ? Math.min(...starts) : 0;
-  const start = Math.max(0, first - 45);
-  const end = Math.min(text.length, start + 184);
+  const first = starts.length ? sourceOffset(text, Math.min(...starts)) : 0;
+  const segments = graphemes?.segment(text);
+  const start = boundaryBefore(text, Math.max(0, first - 45), segments);
+  const end = boundaryBefore(text, Math.min(text.length, start + 184), segments);
   return `${start > 0 ? '…' : ''}${text.slice(start, end).trim()}${end < text.length ? '…' : ''}`;
 }
 
@@ -170,13 +213,14 @@ export function searchPassages(documents, query, limit = 30) {
       }
       results.push({
         ...passage, docId: doc.id, documentTitle: doc.title,
-        score, snippet: snippet(passage.text, tokens),
+        score,
       });
     }
   }
   return results.sort((a, b) => b.score - a.score ||
     String(a.documentTitle).localeCompare(String(b.documentTitle), 'en') ||
-    a.page - b.page || a.id.localeCompare(b.id, 'en')).slice(0, cappedLimit);
+    a.page - b.page || a.id.localeCompare(b.id, 'en')).slice(0, cappedLimit)
+    .map((result) => ({ ...result, snippet: snippet(result.text, tokens) }));
 }
 
 function validPassage(passage) {
@@ -193,7 +237,8 @@ const sourceDisclosure = 'Extractive reading aid: wording comes from the selecte
 function excerpt(text, limit = 300) {
   if (text.length <= limit) return text;
   const last = text.lastIndexOf(' ', limit - 1);
-  return text.slice(0, last >= Math.floor(limit / 2) ? last : limit - 1).trim() + '…';
+  const end = boundaryBefore(text, last >= Math.floor(limit / 2) ? last : limit - 1);
+  return text.slice(0, end).trim() + '…';
 }
 
 const conceptPattern = /\b(?:is|are|means|refers to|defined as|consists of|because|therefore|depends on|requires)\b/i;

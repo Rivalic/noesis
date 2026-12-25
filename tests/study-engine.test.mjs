@@ -47,6 +47,21 @@ test('hard segment limit handles very long words and preserves surrogate pairs',
   assert.ok(pieces.every((p) => !/[\uD800-\uDBFF]$/.test(p) && !/^[\uDC00-\uDFFF]/.test(p)));
 });
 
+test('hard passage splitting keeps extended graphemes intact, with bounded pathological input', () => {
+  for (const grapheme of ['e\u0301', '\u{1F469}\u200D\u{1F4BB}', '\u{1F1EE}\u{1F1F3}']) {
+    const text = 'x'.repeat(599) + grapheme + 'y'.repeat(661);
+    const parts = doc([{ page: 1, text }]).passages.map(p => p.text);
+    assert.equal(parts.join(''), text);
+    assert.equal(parts[0], 'x'.repeat(599));
+    assert.ok(parts[1].startsWith(grapheme));
+    assert.ok(parts.every(p => p.length <= MAX_PASSAGE_CHARS));
+  }
+  const complex = 'e' + '\u0301'.repeat(700);
+  const parts = doc([{ page: 1, text: complex + 'x'.repeat(700) }]).passages.map(p => p.text);
+  assert.deepEqual(parts, [complex, 'x'.repeat(600), 'x'.repeat(100)]);
+  assert.throws(() => doc([{ page: 1, text: 'e' + '\u0301'.repeat(MAX_PASSAGE_CHARS) }]), RangeError);
+});
+
 test('blank pages remain represented without invented passage content', () => {
   const indexed = doc([{page: 1, text: '  \t\n'},{page: 2,text:'Useful source.'}]);
   assert.deepEqual(indexed.pages[0], { page: 1, text: '' });
@@ -119,11 +134,60 @@ test('search result limit is bounded and snippets remain source excerpts', () =>
   assert.equal(searchPassages([many], 'target', 1000).length, 100);
 });
 
+test('case-fold expansion maps a search hit to its exact source context', () => {
+  const source = '\u0130'.repeat(120) + ' target ' + 'z'.repeat(220);
+  const indexed = doc([{ page: 7, text: source }], 'unicode', 'Study notes');
+  const result = searchPassages([indexed], 'TARGET', 1)[0];
+  assert.equal(result.page, 7);
+  assert.equal(result.id, 'unicode:p7:1');
+  assert.ok(result.snippet.includes(' target '));
+  assert.ok(source.includes(result.snippet.replace(/^\u2026|\u2026$/g, '')));
+  assert.ok(result.snippet.length <= 190);
+});
+
+test('search snippets do not cut a surrogate pair or extended grapheme at either edge', () => {
+  const emoji = '\u{1F680}';
+  const combining = 'e\u0301';
+  const joined = '\u{1F469}\u200D\u{1F4BB}';
+  for (const g of [emoji, combining, joined]) {
+    const source = 'a'.repeat(183) + g + 'b'.repeat(150);
+    const indexed = doc([{ page: 5, text: source }]);
+    const result = searchPassages([indexed], 'a', 1)[0];
+    assert.equal(result.snippet, 'a'.repeat(183) + '\u2026');
+    assert.equal(result.page, 5);
+  }
+  const source = 'x'.repeat(60) + combining + 'q'.repeat(44) + 'target' + 'z'.repeat(200);
+  const result = searchPassages([doc([{ page: 1, text: source }])], 'target', 1)[0];
+  assert.ok(result.snippet.startsWith('\u2026' + combining));
+  assert.ok(result.snippet.includes('target'));
+  assert.ok(source.includes(result.snippet.replace(/^\u2026|\u2026$/g, '')));
+});
+
 test('special markup remains source data; search does not execute or interpret patterns', () => {
   const source = '<script>alert("example")</script> This is a source note.';
   const indexed = doc([{page:1,text:source}]);
   assert.equal(indexed.passages[0].text,source);
   assert.equal(searchPassages([indexed], 'script')[0].snippet,source);
+});
+
+test('reading aids never truncate inside a surrogate, combining pair or joined emoji', () => {
+  for (const [prefix, grapheme] of [
+    [298, '\u{1F680}'], [298, 'e\u0301'], [296, '\u{1F469}\u200D\u{1F4BB}']
+  ]) {
+    const source = 'x'.repeat(prefix) + grapheme + 'y'.repeat(70) + '.';
+    const passage = one(source, 3);
+    const aid = simplifyPassage(passage, 'beginner');
+    assert.equal(aid.body, 'x'.repeat(prefix) + '\u2026');
+    assert.equal(aid.citation.page, 3);
+    assert.ok(source.startsWith(aid.body.slice(0, -1)));
+  }
+  // The same excerpt helper is used by source examples and flashcard answers.
+  const lead = 'For example: ' + 'x'.repeat(435);
+  const example = exampleFor(one(lead + '\u{1F680}' + 'y'.repeat(70) + '.', 4));
+  assert.equal(example.kind, 'source');
+  assert.ok(example.body.endsWith('\u2026'));
+  assert.ok(!/[\uD800-\uDBFF]\u2026$/.test(example.body));
+  assert.equal(example.citation.page, 4);
 });
 
 test('all study reading levels select source wording and cite exact page', () => {
